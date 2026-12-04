@@ -1,0 +1,138 @@
+/* Mulabase widgets. Colours follow mulabase.com; the accent can be changed
+   in Settings → Mulabase (it sets --swp-accent on each widget). Fonts follow
+   the theme, so widgets look at home on any site. */
+.swp-widget {
+	--swp-accent: #11794a;
+	--swp-accent-ink: #fff;
+	--swp-bg: #ffffff;
+	--swp-soft: #faf8f1;
+	--swp-tint: #e2f1e5;
+	--swp-ink: #0f2a22;
+	--swp-muted: #647569;
+	--swp-line: #e3dfd0;
+	--swp-hl: #ffec3d;
+	--swp-radius: 18px;
+	margin: 1.5em 0;
+	font-family: inherit;
+	color: var(--swp-ink);
+	line-height: 1.5;
+	box-sizing: border-box;
+}
+.swp-widget *, .swp-widget *::before, .swp-widget *::after { box-sizing: border-box; }
+.swp-widget.swp-dark,
+.swp-widget.swp-auto.swp-prefers-dark {
+	--swp-bg: #111f19;
+	--swp-soft: #0b1611;
+	--swp-tint: #173226;
+	--swp-ink: #e9f1ec;
+	--swp-muted: #93a79c;
+	--swp-line: #22362c;
+}
+@media (prefers-color-scheme: dark) {
+	.swp-widget.swp-auto {
+		--swp-bg: #111f19;
+		--swp-soft: #0b1611;
+		--swp-tint: #173226;
+		--swp-ink: #e9f1ec;
+		--swp-muted: #93a79c;
+		--swp-line: #22362c;
+	}
+}
+
+.swp-shell, .swp-card {
+	background: var(--swp-bg);
+	border: 1px solid var(--swp-line);
+	border-radius: var(--swp-radius);
+	overflow: hidden;
+}
+.swp-widget.swp-compact .swp-shell { border-radius: 12px; }
+
+.swp-head { padding: 16px 20px 0; }
+.swp-title { margin: 0 !important; font-size: 1.15em !important; line-height: 1.25 !important; font-weight: 700; color: var(--swp-ink) !important; letter-spacing: -0.01em; }
+
+.swp-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 14px 20px 4px; }
+.swp-field { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.swp-label { font-size: 0.82em; font-weight: 600; color: var(--swp-muted); }
+.swp-hint { font-size: 0.75em; color: var(--swp-muted); }
+.swp-input {
+	width: 100%;
+	min-height: 42px;
+	padding: 8px 12px !important;
+	border: 1px solid var(--swp-line) !important;
+	border-radius: 10px !important;
+	background: var(--swp-soft) !important;
+	color: var(--swp-ink) !important;
+	font: inherit !important;
+	font-size: 1em !important;
+	box-shadow: none !important;
+}
+.swp-input:focus { outline: 2px solid var(--swp-accent); outline-offset: 1px; border-color: transparent !important; }
+.swp-more { grid-column: 1 / -1; font-size: 0.9em; }
+.swp-more > summary { cursor: pointer; color: var(--swp-accent); font-weight: 600; }
+.swp-more .swp-field { margin-top: 10px; }
+
+.swp-body { padding: 8px 20px 16px; }
+.swp-result { min-height: 3em; }
+.swp-big {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 16px;
+	margin: 6px 0 12px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--swp-tint);
+}
+.swp-big-label { font-size: 0.9em; font-weight: 600; color: var(--swp-ink); }
+.swp-big-num { font-size: 1.65em; font-weight: 800; letter-spacing: -0.02em; color: var(--swp-accent); font-variant-numeric: tabular-nums; }
+.swp-dark .swp-big-num, .swp-prefers-dark .swp-big-num { color: #6fd89a; }
+@media (prefers-color-scheme: dark) { .swp-auto .swp-big-num { color: #6fd89a; } }
+
+.swp-rows { border-top: 1px solid var(--swp-line); }
+.swp-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 2px; border-bottom: 1px solid var(--swp-line); font-size: 0.95em; }
+.swp-row-strong { font-weight: 700; }
+.swp-num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.swp-sub { margin: 4px 0 6px !important; font-size: 0.82em; font-weight: 600; color: var(--swp-muted); }
+.swp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0 !important; }
+.swp-chip { padding: 3px 10px; border-radius: 999px; background: var(--swp-soft); border: 1px solid var(--swp-line); font-size: 0.8em; font-weight: 600; }
+.swp-muted { color: var(--swp-muted); font-size: 0.9em; margin: 0.5em 0 !important; }
+
+.swp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 20px 14px; border-top: 1px solid var(--swp-line); background: var(--swp-soft); font-size: 0.78em; color: var(--swp-muted); }
+.swp-sources > summary { cursor: pointer; }
+.swp-sources ul { margin: 6px 0 0 !important; padding-left: 18px !important; }
+.swp-sources a, .swp-credit { color: var(--swp-accent) !important; }
+.swp-credit { margin-left: auto; font-weight: 600; text-decoration: none; }
+.swp-credit:hover { text-decoration: underline; }
+
+/* Fee table */
+.swp-table-wrap { overflow-x: auto; }
+.swp-table { width: 100%; border-collapse: collapse !important; margin: 0 !important; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.swp-table th, .swp-table td { padding: 9px 12px !important; border: 0 !important; border-bottom: 1px solid var(--swp-line) !important; text-align: right; white-space: nowrap; background: transparent; color: var(--swp-ink); }
+.swp-table th:first-child, .swp-table td:first-child { text-align: left; }
+.swp-table thead th { position: sticky; top: 0; background: var(--swp-soft) !important; font-size: 0.82em; font-weight: 700; white-space: normal; vertical-align: bottom; color: var(--swp-muted); }
+.swp-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--swp-soft) 55%, transparent); }
+.swp-free { color: var(--swp-accent); font-weight: 700; }
+
+/* Rates card */
+.swp-rates { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0; }
+.swp-rate { padding: 14px 20px; border-bottom: 1px solid var(--swp-line); border-right: 1px solid var(--swp-line); }
+.swp-rate-country { font-weight: 700; margin-bottom: 6px; }
+.swp-rate-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.92em; padding: 6px 0 0; }
+.swp-rate-val { font-weight: 800; font-size: 1.12em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.swp-rate-val span { font-size: 0.75em; margin-left: 2px; }
+.swp-up { color: #c2410c; }
+.swp-down { color: var(--swp-accent); }
+.swp-rate-date { font-size: 0.74em; line-height: 1.4; color: var(--swp-muted); }
+.swp-rate-date a { color: var(--swp-muted) !important; }
+
+/* Inline figure */
+.swp-value { font-weight: 700; white-space: nowrap; }
+.swp-value-hl { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--swp-hl, #ffec3d) 70%, transparent) 60%); }
+
+.swp-notice { padding: 12px 16px; border: 1px dashed var(--swp-line, #e3dfd0); border-radius: 12px; color: #647569; font-size: 0.9em; }
+
+@media (max-width: 520px) {
+	.swp-head, .swp-form, .swp-body, .swp-foot { padding-left: 14px; padding-right: 14px; }
+	.swp-big-num { font-size: 1.4em; }
+}
